@@ -1,0 +1,482 @@
+/* EasyCart Accessible Senior Design System */
+:root {
+  --primary: #15803d; /* Warm Emerald Green */
+  --primary-hover: #166534;
+  --primary-light: #dcfce7;
+  --accent: #d97706; /* High contrast Amber */
+  --accent-light: #fef3c7;
+  --bg-main: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-color: #cbd5e1;
+  --font-base: 22px;
+  --btn-height: 64px;
+  --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* High Contrast Mode */
+body.high-contrast {
+  --primary: #00ff66;
+  --primary-hover: #00cc55;
+  --primary-light: #003311;
+  --accent: #ffff00;
+  --accent-light: #333300;
+  --bg-main: #000000;
+  --card-bg: #121212;
+  --text-main: #ffffff;
+  --text-muted: #e2e8f0;
+  --border-color: #ffffff;
+}
+
+/* Base Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-size: var(--font-base);
+  line-height: 1.5;
+  padding-bottom: 120px; /* Space for floating mic and bottom bar */
+}
+
+/* Accessibility Tap Targets */
+button, input, select, a {
+  min-height: var(--btn-height);
+  font-size: var(--font-base);
+  border-radius: 16px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Top App Header */
+.app-header {
+  background-color: var(--card-bg);
+  border-bottom: 3px solid var(--primary);
+  padding: 16px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-tagline {
+  font-size: 16px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Top Control Bar */
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btn-hdr {
+  min-height: 48px !important;
+  height: 48px !important;
+  border-radius: 14px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  padding: 0 16px !important;
+  border: 2px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.btn-lang {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.btn-lang.active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-mode {
+  background-color: #f1f5f9;
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+.btn-cart-header {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.btn-cart-header:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Layout Container */
+.main-content {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* Welcome Banner */
+.welcome-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, #047857 100%);
+  color: white;
+  padding: 24px;
+  border-radius: 24px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+
+.welcome-title {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+/* Super Large Voice Button */
+.hero-voice-card {
+  background: linear-gradient(135deg, #ea580c 0%, #d97706 100%);
+  color: white;
+  border-radius: 28px;
+  padding: 32px 24px;
+  text-align: center;
+  margin-bottom: 32px;
+  box-shadow: 0 12px 30px rgba(217, 119, 6, 0.35);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hero-voice-card:hover {
+  transform: translateY(-2px);
+}
+
+.hero-mic-icon {
+  font-size: 64px;
+  margin-bottom: 12px;
+  display: inline-block;
+  animation: pulse-mic 2s infinite ease-in-out;
+}
+
+@keyframes pulse-mic {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.hero-voice-title {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.hero-voice-sub {
+  font-size: 20px;
+  opacity: 0.95;
+}
+
+/* Search Bar */
+.search-container {
+  margin-bottom: 28px;
+  display: flex;
+  gap: 12px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 16px 24px;
+  font-size: 22px;
+  border: 3px solid var(--border-color);
+  border-radius: 20px;
+  background-color: var(--card-bg);
+  color: var(--text-main);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Quick Action Row */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.btn-quick-reorder {
+  background-color: #2563eb;
+  color: white;
+  height: 68px;
+  font-size: 22px;
+}
+
+.btn-emergency {
+  background-color: #dc2626;
+  color: white;
+  height: 68px;
+  font-size: 22px;
+}
+
+.btn-ocr {
+  background-color: #7c3aed;
+  color: white;
+  height: 68px;
+  font-size: 22px;
+}
+
+/* Categories Grid */
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.category-card {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-color);
+  border-radius: 24px;
+  padding: 20px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.category-card:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-light);
+  transform: translateY(-3px);
+}
+
+.category-card.active {
+  border-color: var(--primary);
+  border-width: 4px;
+  background-color: var(--primary-light);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(21, 128, 61, 0.3);
+}
+
+.category-icon {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.category-name {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+/* Product Cards Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 120px; /* Ensures last row scrolls fully above FAB mic button */
+}
+
+.product-card {
+  background-color: var(--card-bg);
+  border: 3px solid var(--border-color);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background-color: #f1f5f9;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.product-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.badge-container {
+  min-height: 30px;
+  margin-bottom: 6px;
+}
+
+.product-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.product-price {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.product-unit {
+  font-size: 18px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.diabetic-badge {
+  background-color: #dcfce7;
+  color: #15803d;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.btn-add-cart {
+  background-color: var(--primary);
+  color: white;
+  width: 100%;
+  font-size: 22px;
+  height: 64px;
+  margin-top: 12px;
+}
+
+/* Cart & Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  border-radius: 32px;
+  max-width: 650px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  border: 4px solid var(--primary);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 16px;
+}
+
+.close-btn {
+  background: #ef4444;
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  padding: 0;
+  font-size: 24px;
+}
+
+/* Floating Voice Mic Button */
+.floating-mic-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+  color: white;
+  font-size: 40px;
+  border: 4px solid white;
+  box-shadow: 0 10px 30px rgba(220, 38, 38, 0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Simple Mode Override */
+body.simple-mode .hide-in-simple {
+  display: none !important;
+}
+
+body.simple-mode .products-grid {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+body.simple-mode button {
+  font-size: 26px;
+  min-height: 72px;
+}
